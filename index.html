@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Практична робота. Порівняння спорових рослин</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f1f8ec;--card:#fff;--ink:#1f3a24;--mut:#5b7360;--pri:#2e8b3d;--pri2:#e9f6e4;--acc:#f5a524;--ok:#2e8b3d;--bad:#d64545;--bd:#cfe3c6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#14211a;--card:#1d2f23;--ink:#e6f3e4;--mut:#a3bba7;--pri:#5cc06b;--pri2:#24402b;--bd:#37533d}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif}
+header{background:linear-gradient(135deg,#2e8b3d,#7bc65a);color:#fff;padding:22px 16px;text-align:center}
+header h1{margin:0;font-size:clamp(1.3rem,4vw,2rem)}
+header p{margin:6px 0 0;opacity:.95}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:2px solid var(--bd);display:flex;gap:6px;overflow-x:auto;padding:8px}
+nav button{flex:0 0 auto;border:0;background:var(--pri2);color:var(--ink);padding:9px 13px;border-radius:20px;font:inherit;font-size:.9rem;cursor:pointer}
+nav button.on{background:var(--pri);color:#fff}
+main{max-width:980px;margin:0 auto;padding:16px}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:0 0 16px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+h2{margin:.2em 0 .5em;color:var(--pri)}h3{margin:.2em 0 .4em}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+label{display:block;font-weight:600;margin:8px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:9px;border:2px solid var(--bd);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.btn{background:var(--pri);color:#fff;border:0;padding:11px 20px;border-radius:12px;font:inherit;font-weight:600;cursor:pointer;margin:6px 6px 0 0}
+.btn.alt{background:var(--acc);color:#222}.btn.ghost{background:var(--pri2);color:var(--ink)}
+svg.pic{width:100%;height:auto;border-radius:12px;display:block}
+.tag{display:inline-block;background:var(--pri2);border-radius:10px;padding:2px 10px;font-size:.85rem;margin:2px}
+.hint{background:var(--pri2);border-radius:10px;padding:6px 10px;margin:8px 0;font-size:.92rem}
+.hint summary{cursor:pointer;font-weight:600}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{border:1px solid var(--bd);padding:6px;vertical-align:top}
+th{background:var(--pri2)}
+.ok{border-color:var(--ok)!important;background:rgba(46,139,61,.14)!important}
+.bad{border-color:var(--bad)!important;background:rgba(214,69,69,.14)!important}
+.fb{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--pri2);border-left:5px solid var(--acc)}
+.fb.show{display:block}
+.zones{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.zone{min-height:110px;border:2px dashed var(--pri);border-radius:12px;padding:8px}
+.zone h4{margin:0 0 6px;color:var(--pri)}
+.pool{min-height:54px;border:2px dashed var(--bd);border-radius:12px;padding:8px;margin-bottom:12px}
+.chip{display:inline-block;background:#fff6dd;color:#3b2f00;border:2px solid var(--acc);border-radius:18px;padding:6px 12px;margin:3px;cursor:grab;font-size:.92rem;user-select:none}
+.chip.sel{outline:3px solid var(--pri)}
+.chip.ok{background:#d9f2d6!important;color:#14401a}.chip.bad{background:#fbdcdc!important;color:#5a1414}
+.big{font-size:2.4rem;font-weight:800;color:var(--pri)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pnl{display:none}
+@media print{
+ nav,.noprint,.btn{display:none!important}.sec{display:block!important;page-break-inside:auto}.pnl{display:block;margin:8px 0}
+ body{background:#fff;color:#000}.card{box-shadow:none;break-inside:avoid}header{background:#fff;color:#000;border-bottom:2px solid #000}
+ .fb{display:none!important}
+}
+</style>
+</head>
+<body>
+<header><h1>🌿 Практична робота. Порівняння спорових рослин</h1><p>Біологія, 7 клас · НУШ</p></header>
+<nav id="nav"></nav>
+<main>
+
+<section class="sec" id="s0">
+ <div class="card"><h2>Початок роботи</h2>
+  <div class="grid">
+   <div><label for="nm">Прізвище та ім’я</label><input id="nm" autocomplete="off"></div>
+   <div><label for="cl">Клас</label><input id="cl" placeholder="7-А"></div>
+   <div><label for="dt">Дата виконання</label><input id="dt" type="date"></div>
+  </div></div>
+ <div class="card"><h3>🎯 Мета роботи</h3>
+  <p>Навчитися розпізнавати спорові рослини, порівнювати їхню будову, визначати спільні та відмінні ознаки.</p>
+  <p class="hint">Рухайся вкладками вгорі: <b>Теорія → Завдання 1–5 → Підсумок</b>. Правильні відповіді з’являться після натискання «Перевірити».</p>
+  <button class="btn" onclick="go(1)">Почати →</button></div>
+</section>
+
+<section class="sec" id="s1">
+ <h2>📖 Теорія: три групи спорових рослин</h2>
+ <div class="grid">
+  <div class="card"><h3>Мохоподібні</h3><svg class="pic" viewBox="0 0 300 200" id="g1"></svg>
+   <span class="tag">без справжніх коренів</span><span class="tag">ризоїди</span><span class="tag">без провідних тканин</span>
+   <p>Переважає <b>гаметофіт</b> (зелена рослина). Спорофіт — коробочка на ніжці, живиться за рахунок гаметофіта.</p></div>
+  <div class="card"><h3>Плауноподібні</h3><svg class="pic" viewBox="0 0 300 200" id="g2"></svg>
+   <span class="tag">справжні корені</span><span class="tag">повзуче стебло</span><span class="tag">дрібні листки</span>
+   <p>Переважає <b>спорофіт</b>. Спори утворюються у спорангіях спороносних колосків — <b>стробілів</b>.</p></div>
+  <div class="card"><h3>Папоротеподібні</h3><svg class="pic" viewBox="0 0 300 200" id="g3"></svg>
+   <span class="tag">справжні корені</span><span class="tag">кореневище</span><span class="tag">великі вайї</span>
+   <p>Переважає <b>спорофіт</b>. Спорангії зібрані у <b>соруси</b> на нижньому боці листків.</p></div>
+ </div>
+ <div class="card"><h3>⚠️ Не плутай покоління</h3>
+  <p><b>Гаметофіт</b> утворює статеві клітини, <b>спорофіт</b> — спори. У мохів «рослина», яку ми бачимо, — гаметофіт; у плаунів і папоротей — спорофіт. Гаметофіт папороті — крихітний зелений заросток.</p>
+  <p class="hint">Усі ці рослини розмножуються спорами й потребують води для запліднення.</p></div>
+ <p class="noprint"><i>Ілюстрації схематичні. Учитель може показати живі рослини, гербарій або фото.</i></p>
+</section>
+
+<section class="sec" id="s2">
+ <h2>🔍 Завдання 1. Досліджуємо рослини</h2>
+ <div class="grid" id="plants"></div>
+ <button class="btn" onclick="check(2)">Перевірити</button>
+ <div class="fb" id="fb2"></div>
+</section>
+
+<section class="sec" id="s3">
+ <h2>📊 Завдання 2. Порівняльна таблиця</h2>
+ <p class="hint">Обери в кожній клітинці відповідь зі списку. Останній рядок заповнюй своїми словами.</p>
+ <div class="card tw"><table id="tbl"></table></div>
+ <button class="btn" onclick="check(3)">Перевірити</button>
+ <div class="fb" id="fb3"></div>
+</section>
+
+<section class="sec" id="s4">
+ <h2>🧩 Завдання 3. Встанови відповідність</h2>
+ <p class="hint">Перетягни характеристику в потрібну групу (на телефоні: торкнись характеристики, а потім групи). Деякі ознаки підходять двом групам.</p>
+ <div class="pool" id="pool"></div>
+ <div class="zones" id="zones"></div>
+ <button class="btn" onclick="check(4)">Перевірити</button>
+ <button class="btn ghost" onclick="buildMatch()">Почати спочатку</button>
+ <div class="fb" id="fb4"></div>
+</section>
+
+<section class="sec" id="s5">
+ <h2>🕵️ Завдання 4. Біологічний детектив</h2>
+ <div id="det"></div>
+ <button class="btn" onclick="check(5)">Перевірити</button>
+ <div class="fb" id="fb5"></div>
+</section>
+
+<section class="sec" id="s6">
+ <h2>✍️ Завдання 5. Робимо висновок</h2>
+ <div class="card">
+  <label>1. Спільною ознакою всіх досліджених рослин є…</label><textarea></textarea>
+  <label>2. Найважливішою відмінністю мохоподібних від плауноподібних і папоротеподібних є…</label><textarea></textarea>
+  <label>3. Під час дослідження я з’ясував/з’ясувала, що…</label><textarea></textarea>
+  <p class="hint">Ці відповіді перевіряє вчитель.</p></div>
+ <button class="btn alt" onclick="finish()">Завершити практичну роботу</button>
+</section>
+
+<section class="sec" id="s7">
+ <h2>🏁 Підсумок</h2>
+ <div class="card" id="sum"><p>Натисни «Завершити практичну роботу» на вкладці «Висновок».</p></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const NAMES=["Початок","Теорія","Завд. 1","Завд. 2","Завд. 3","Завд. 4","Завд. 5","Підсумок"];
+const nav=$("#nav");
+NAMES.forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>go(i);nav.appendChild(b)});
+function go(i){$$(".sec").forEach((s,k)=>s.classList.toggle("on",k===i));[...nav.children].forEach((b,k)=>b.classList.toggle("on",k===i));window.scrollTo(0,0)}
+
+/* illustrations */
+function moss(){let s='<rect width="300" height="200" fill="#e6f4dc"/><ellipse cx="150" cy="178" rx="135" ry="20" fill="#6b4f2a"/><ellipse cx="150" cy="170" rx="128" ry="15" fill="#3f8f33"/>';
+ for(let i=0;i<14;i++){const x=38+i*17,d=i%2?5:-5,h=48+(i*37%42);
+  s+=`<line x1="${x}" y1="168" x2="${x+d}" y2="${168-h}" stroke="#a0722f" stroke-width="2"/><ellipse cx="${x+d}" cy="${168-h-7}" rx="4" ry="8" fill="#8a5a1e"/><path d="M${x+d-4} ${168-h-12}h8l-4-5z" fill="#d8b86a"/>`;
+  s+=`<path d="M${x-8} 168q8-18 16 0z" fill="#58b043"/>`}
+ return s+'<text x="12" y="20" font-size="12" fill="#1f3a24">гаметофіт + коробочки</text>'}
+function club(){let s='<rect width="300" height="200" fill="#e9f3dd"/><rect y="165" width="300" height="35" fill="#6b4f2a"/><path d="M8 150Q70 118 120 146T230 140T294 128" stroke="#3a8a38" stroke-width="7" fill="none"/>';
+ for(let x=18;x<290;x+=10){const y=x<120?150-(x*.2):142;s+=`<path d="M${x} ${y-2}l-3-9M${x} ${y-2}l4-8" stroke="#4aa840" stroke-width="2"/>`}
+ for(const x of[95,190])s+=`<line x1="${x}" y1="140" x2="${x}" y2="58" stroke="#3a8a38" stroke-width="3"/><rect x="${x-5}" y="40" width="10" height="30" rx="5" fill="#e6c83a"/>`;
+ s+='<path d="M60 148v22M150 143v22" stroke="#d9c9a0" stroke-width="2"/>';
+ return s+'<text x="12" y="20" font-size="12" fill="#1f3a24">стробіли на стеблі, корінці внизу</text>'}
+function fern(){let s='<rect width="300" height="200" fill="#e7f3dc"/><rect y="172" width="300" height="28" fill="#6b4f2a"/><ellipse cx="130" cy="172" rx="50" ry="9" fill="#4a3318"/>';
+ for(const dx of[-80,-10,60]){const ex=130+dx;s+=`<path d="M130 170Q${130+dx*.2} 90 ${ex} 28" stroke="#2f7a2f" stroke-width="3" fill="none"/>`;
+  for(let k=1;k<=10;k++){const t=k/11,x=(1-t)*(1-t)*130+2*(1-t)*t*(130+dx*.2)+t*t*ex,y=(1-t)*(1-t)*170+2*(1-t)*t*90+t*t*28,l=22*(1-t*.6);
+   s+=`<ellipse cx="${x-l/2}" cy="${y}" rx="${l/2}" ry="3.2" fill="#52b04a"/><ellipse cx="${x+l/2}" cy="${y}" rx="${l/2}" ry="3.2" fill="#52b04a"/>`}}
+ s+='<circle cx="245" cy="55" r="42" fill="#cfe9c4" stroke="#2f7a2f" stroke-width="2"/><ellipse cx="245" cy="55" rx="34" ry="12" fill="#52b04a"/>';
+ for(const[x,y]of[[228,52],[245,50],[262,52],[236,60],[254,60]])s+=`<circle cx="${x}" cy="${y}" r="4.5" fill="#8a4b14"/>`;
+ return s+'<text x="205" y="108" font-size="11" fill="#1f3a24">соруси знизу</text><text x="12" y="20" font-size="12" fill="#1f3a24">вайї, кореневище</text>'}
+const ART=[moss,club,fern];
+[1,2,3].forEach(i=>$("#g"+i).innerHTML=ART[i-1]());
+
+/* task 1 */
+const ROOT=["Так, справжні корені","Ні, є ризоїди"],SP=["У коробочці на ніжці","У спороносних колосках (стробілах)","У спорангіях, зібраних у соруси на листках"];
+const PL=[
+ {n:"Зозулин льон (мох)",a:moss,r:1,s:0,h:"Подивись на «ніжки» зверху."},
+ {n:"Плаун булавовидний",a:club,r:0,s:1,h:"Колоски на вертикальних пагонах."},
+ {n:"Щитник чоловічий (папороть)",a:fern,r:0,s:2,h:"Придивись до нижнього боку листка."}];
+const opt=(arr,c)=>`<select ${c!=null?`data-ans="${arr[c]}"`:""}><option value="">— обери —</option>${arr.map(o=>`<option>${o}</option>`).join("")}</select>`;
+$("#plants").innerHTML=PL.map(p=>`<div class="card"><h3>${p.n}</h3><svg class="pic" viewBox="0 0 300 200">${p.a()}</svg>
+<label>Які органи можна побачити?</label><textarea data-open="Завд. 1: органи (${p.n})" placeholder="Напиши свої спостереження"></textarea>
+<label>Чи є справжні корені?</label>${opt(ROOT,p.r)}
+<label>Де розташовані органи утворення спор?</label>${opt(SP,p.s)}
+<label>Які особливості будови помітні?</label><textarea data-open="Завд. 1: особливості (${p.n})"></textarea>
+<details class="hint"><summary>Підказка</summary>${p.h}</details></div>`).join("");
+$("#s2").querySelectorAll("[data-ans]");
+
+/* task 2 */
+const ROWS=[
+ ["Наявність справжніх коренів",["Є справжні корені","Немає (є ризоїди)"],[1,0,0]],
+ ["Будова стебла",["Тонке стебельце","Повзуче, розгалужене","Підземне кореневище"],[0,1,2]],
+ ["Наявність листків",["Дрібні одношарові листочки","Дрібні лускоподібні або голчасті","Великі розсічені вайї"],[0,1,2]],
+ ["Провідні тканини",["Є","Немає"],[1,0,0]],
+ ["Де утворюються спори?",["У коробочці на ніжці","У стробілах (колосках)","У сорусах на нижньому боці вайй"],[0,1,2]],
+ ["Переважаюче покоління",["Гаметофіт","Спорофіт"],[0,1,1]]];
+$("#tbl").innerHTML="<tr><th>Ознака</th><th>Мохоподібні</th><th>Плауноподібні</th><th>Папоротеподібні</th></tr>"+
+ ROWS.map(r=>`<tr><td><b>${r[0]}</b></td>${r[2].map(c=>`<td>${opt(r[1],c)}</td>`).join("")}</tr>`).join("")+
+ `<tr><td><b>Значення у природі</b></td>${["мохоподібних","плауноподібних","папоротеподібних"].map(g=>`<td><textarea data-open="Таблиця: значення (${g})" placeholder="Своїми словами"></textarea></td>`).join("")}</tr>`;
+
+/* task 3 */
+const Z=[["m","Мохоподібні"],["p","Плауноподібні"],["f","Папоротеподібні"]];
+const CH=[["Не має справжніх коренів","m"],["Має ризоїди","m"],["Має справжні корені та провідні тканини","pf"],["Спори утворюються у коробочці","m"],["Спори утворюються у спорангіях, зібраних у соруси","f"],["Спори утворюються у спороносних колосках (стробілах)","p"],["Переважає гаметофіт","m"],["Переважає спорофіт","pf"]];
+let sel=null;
+function buildMatch(){sel=null;
+ $("#pool").dataset.z="";$("#pool").innerHTML=CH.map((c,i)=>`<span class="chip" draggable="true" data-ok="${c[1]}" id="c${i}">${c[0]}</span>`).join("");
+ $("#zones").innerHTML=Z.map(z=>`<div class="zone" data-z="${z[0]}"><h4>${z[1]}</h4></div>`).join("");
+ $("#fb4").classList.remove("show");
+ $$(".chip").forEach(c=>{c.onclick=()=>{$$(".chip").forEach(x=>x.classList.remove("sel"));sel=sel===c?null:c;if(sel)c.classList.add("sel")};
+  c.ondragstart=e=>{e.dataTransfer.setData("text",c.id)}});
+ $$(".zone,#pool").forEach(z=>{z.onclick=e=>{if(sel&&e.target.classList.contains("chip")===false){z.appendChild(sel);sel.classList.remove("sel","ok","bad");sel=null}};
+  z.ondragover=e=>e.preventDefault();
+  z.ondrop=e=>{e.preventDefault();const c=document.getElementById(e.dataTransfer.getData("text"));if(c){c.classList.remove("ok","bad");z.appendChild(c)}}});}
+buildMatch();
+
+/* task 4 */
+const CASES=[
+ ["Рослина утворює зелені килими, не має справжніх коренів, а на ніжках розташовані коробочки зі спорами.","Мохоподібні","Відсутність справжніх коренів (є ризоїди) і коробочка на ніжці — ознаки мохів."],
+ ["Рослина має повзуче стебло, дрібні листки та спороносні колоски.","Плауноподібні","Повзуче стебло з дрібними листками та спороносні колоски (стробіли) — ознаки плаунів."],
+ ["Рослина має великі розсічені листки, а на їхньому нижньому боці розташовані групи спорангіїв.","Папоротеподібні","Великі розсічені листки (вайї) і соруси спорангіїв на нижньому боці — ознаки папоротей."]];
+$("#det").innerHTML=CASES.map((c,i)=>`<div class="card"><h3>Ситуація ${i+1}</h3><p>${c[0]}</p>
+<label>Яка це група?</label>${opt(["Мохоподібні","Плауноподібні","Папоротеподібні"],["Мохоподібні","Плауноподібні","Папоротеподібні"].indexOf(c[1]))}
+<label>Обґрунтуй свій вибір</label><textarea data-open="Детектив ${i+1}: обґрунтування"></textarea>
+<div class="fb" data-ex="${i}"><b>Пояснення:</b> ${c[2]}</div></div>`).join("");
+
+/* checking */
+const EX={
+ 2:"<b>Пояснення:</b> у мохів спори — у коробочці на ніжці, корені замінені ризоїдами. Плаун і папороть мають справжні корені; у плауна спори в стробілах, у папороті — в сорусах.",
+ 3:"<b>Пояснення:</b> лише мохи не мають провідних тканин і справжніх коренів, у них переважає гаметофіт. У плаунів і папоротей переважає спорофіт.",
+ 4:"<b>Пояснення:</b> «справжні корені та провідні тканини» і «переважає спорофіт» підходять і плаунам, і папоротям. Коробочка — ознака мохів, стробіли — плаунів, соруси — папоротей.",
+ 5:"Пояснення показано під кожною ситуацією."};
+function items(n){
+ if(n===4)return $$(".chip").map(c=>({el:c,ok:!!c.parentElement.dataset.z&&c.dataset.ok.includes(c.parentElement.dataset.z)}));
+ return $$("#s"+n+" [data-ans]").map(e=>({el:e,ok:e.value===e.dataset.ans}))}
+function check(n){
+ const it=items(n);it.forEach(x=>{x.el.classList.remove("ok","bad");x.el.classList.add(x.ok?"ok":"bad")});
+ const k=it.filter(x=>x.ok).length,f=$("#fb"+n);
+ f.innerHTML=`Правильно: <b>${k} із ${it.length}</b>. ${k<it.length?"Червоні відповіді можна виправити й перевірити ще раз. ":"Молодець! "}${EX[n]}`;f.classList.add("show");
+ if(n===5)$$("[data-ex]").forEach(e=>e.classList.add("show"))}
+const SEC={2:"Завдання 1",3:"Завдання 2",4:"Завдання 3",5:"Завдання 4"};
+function finish(){
+ let tot=0,good=0,rows="";
+ [2,3,4,5].forEach(n=>{const it=items(n),g=it.filter(x=>x.ok).length;tot+=it.length;good+=g;
+  rows+=`<tr><td>${SEC[n]}</td><td>${g} / ${it.length}</td><td>${g<it.length?`<button class="btn ghost" onclick="go(${n})">Виправити</button>`:"✅"}</td></tr>`});
+ const p=Math.round(good/tot*100),opens=$$("[data-open]").filter(e=>e.value.trim()).length,all=$$("[data-open]").length;
+ $("#sum").innerHTML=`<p class="print-meta"><b>${$("#nm").value||"—"}</b>, ${$("#cl").value||"—"} клас, ${$("#dt").value||"—"}</p>
+<div class="row"><div class="big">${p}%</div><div>правильних відповідей: <b>${good} із ${tot}</b> (завдання з вибором і перетягуванням)</div></div>
+<div class="tw"><table style="min-width:0"><tr><th>Завдання</th><th>Результат</th><th></th></tr>${rows}</table></div>
+<h3>Для самоперевірки вчителем</h3>
+<p>Відкриті відповіді (спостереження, значення у природі, обґрунтування, висновки) автоматично не оцінюються. Заповнено полів: <b>${opens} із ${all}</b>, а ще 3 речення висновку.</p>
+<p class="hint">Щоб роздрукувати або зберегти аркуш у PDF, скористайся пунктом «Експорт → PDF» на сторінці артефакту.</p>
+<button class="btn" onclick="go(2)">Повернутися до завдань</button><button class="btn alt" onclick="redo()">Пройти заново</button>`;
+ go(7)}
+function redo(){if(!confirm)return;$$("textarea,input").forEach(e=>e.value="");$$("select").forEach(e=>e.selectedIndex=0);
+ $$(".ok,.bad").forEach(e=>e.classList.remove("ok","bad"));$$(".fb").forEach(e=>e.classList.remove("show"));buildMatch();
+ $("#sum").innerHTML="<p>Натисни «Завершити практичну роботу» на вкладці «Висновок».</p>";go(0)}
+go(0);
+</script>
+</body>
+</html>
